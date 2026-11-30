@@ -4,8 +4,6 @@
 
 관련 문서: [README](../README.md) · [03-1 업체 응답 필드](03-1-업체-응답-필드.md) · [04 연동 가이드](04-연동-가이드.md) · [05 요금과 크레딧](05-요금과-크레딧.md) · [06 자주 묻는 질문](06-자주-묻는-질문.md)
 
-![스타트디비 API 호출 안내 (4)](../images/api-04.png)
-
 ## 목차
 
 1. 한눈에 보기
@@ -36,8 +34,6 @@
 | 조건을 주면 JSON으로 받아 자사 CRM·분석 도구에 넣을 때 | 일회성으로 목록만 필요할 때(엑셀 다운로드가 간단함, [02 주요 기능](02-주요-기능.md)) |
 | AI 에이전트가 대화로 업체를 조회하게 할 때(MCP) | 라인 이용권만 가진 경우(이용권 페이지는 라인 이용권에 API를 포함하지 않는 것으로 안내) |
 | 사업자번호 진위·기업정보를 코드로 확인할 때 | 호출 규모가 분당 120회를 넘는 배치(한도 초과 시 429) |
-
-![기업 정보 항목 안내 (2)](../images/corpinfo-02.png)
 
 ## 2. 인증
 
@@ -99,8 +95,6 @@
 
 403의 `code` 문자열은 명세에 적혀 있지 않습니다. 응답의 `message` 를 함께 기록해 두세요. 5xx 계열 오류는 공개 문서에 정의가 없습니다.
 
-![크레딧 사용 방식 안내 (2)](../images/credit-02.png)
-
 ## 5. 엔드포인트 목록
 
 | 메서드 | 경로 | 설명 | 크레딧 | 이용권 |
@@ -126,6 +120,8 @@
 
 ### 6.1 `GET /health`
 
+![연결 확인 API 엔드포인트·요금·요청 파라미터 정리](../images/api/startdb_health.png)
+
 연결 확인용이며 키가 필요 없습니다. 실제 응답(2026-11-30 확인):
 
 ```json
@@ -133,6 +129,8 @@
 ```
 
 ### 6.2 `GET /usage`
+
+![잔액·사용량 조회 API 엔드포인트·요금·요청 파라미터 정리](../images/api/startdb_usage.png)
 
 잔액과 이번 달 사용량을 반환합니다. 공식 문서의 응답 예시는 아래 한 가지뿐이고, 숫자는 예시 값입니다.
 
@@ -160,7 +158,19 @@
 | `/plans` | 이용권·크레딧 목록 | 가격표를 코드에서 읽고 싶을 때 |
 | `/credit-costs` | 단가표 | 구독 없이 조회할 때의 단가 확인 |
 
+**엔드포인트별 카드**
+
+![이용권·크레딧 목록 API 엔드포인트·요금·요청 파라미터 정리](../images/api/startdb_plans.png)
+
+![단가표 API 엔드포인트·요금·요청 파라미터 정리](../images/api/startdb_credit_costs.png)
+
+![DB 종류·업종·지역 목록 API 엔드포인트·요금·요청 파라미터 정리](../images/api/startdb_facets.png)
+
+![전체·신규 건수 API 엔드포인트·요금·요청 파라미터 정리](../images/api/startdb_stats.png)
+
 ### 6.4 `GET /businesses` (사업자 검색)
+
+![사업자 검색 API 엔드포인트·요금·요청 파라미터 정리](../images/api/startdb_businesses.png)
 
 전체 이용권 전용이며 연락처는 가려져서 반환됩니다.
 
@@ -193,6 +203,8 @@ curl -G "https://startdb.kr/api/v1/businesses" \
 
 ### 6.5 `GET /recent` (최신 등록 목록)
 
+![최신 등록 목록 API 엔드포인트·요금·요청 파라미터 정리](../images/api/startdb_recent.png)
+
 | 파라미터 | 타입 | 필수 | 설명 |
 |---|---|---|---|
 | `limit` | integer | 아니오 | 최대 50 |
@@ -200,6 +212,8 @@ curl -G "https://startdb.kr/api/v1/businesses" \
 전체 이용권 전용. 상태 코드: 200, 401, 402, 403, 429.
 
 ### 6.6 `GET /businesses/:id` (상세 1건)
+
+![업체 상세 조회 API 엔드포인트·요금·요청 파라미터 정리](../images/api/startdb_business_detail.png)
 
 | 파라미터 | 위치 | 타입 | 필수 | 설명 |
 |---|---|---|---|---|
@@ -209,6 +223,8 @@ curl -G "https://startdb.kr/api/v1/businesses" \
 
 ### 6.7 `GET /businesses/:id/contacts` (연락처 원문)
 
+![연락처 원문 조회 API 엔드포인트·요금·요청 파라미터 정리](../images/api/startdb_business_contacts.png)
+
 | 파라미터 | 위치 | 타입 | 필수 | 설명 |
 |---|---|---|---|---|
 | `id` | path | string | 예 | 업체 ID |
@@ -217,6 +233,8 @@ curl -G "https://startdb.kr/api/v1/businesses" \
 
 ### 6.8 `GET /businesses/export.csv`
 
+![CSV 내려받기 API 엔드포인트·요금·요청 파라미터 정리](../images/api/startdb_export_csv.png)
+
 | 파라미터 | 타입 | 필수 | 설명 |
 |---|---|---|---|
 | `limit` | integer | 아니오 | 행 수 |
@@ -224,6 +242,8 @@ curl -G "https://startdb.kr/api/v1/businesses" \
 응답 `Content-Type` 은 `text/csv` 이며 하루 행 한도가 적용됩니다(수치는 공개 문서에 없음. 웹 엑셀 다운로드의 한도는 [05 요금과 크레딧](05-요금과-크레딧.md)). 결과가 없으면 404 `EMPTY` 입니다. 이 경로에 검색 조건(`q` 등)을 넘길 수 있는지는 명세에 정의되어 있지 않습니다. 상태 코드: 200, 401, 402, 403, 404, 429.
 
 ### 6.9 `POST /biz/validate` (사업자번호 진위 확인)
+
+![사업자번호 진위 확인 API 엔드포인트·요금·요청 파라미터 정리](../images/api/startdb_biz_validate.png)
 
 | 필드(JSON 본문) | 타입 | 필수 | 설명 |
 |---|---|---|---|
@@ -241,15 +261,17 @@ curl -X POST "https://startdb.kr/api/v1/biz/validate" \
 
 ### 6.10 `GET /biz/detail/:bizNo` (외부 기업정보 조회)
 
+![외부 기업정보 조회 API 엔드포인트·요금·요청 파라미터 정리](../images/api/startdb_biz_detail.png)
+
 | 파라미터 | 위치 | 타입 | 필수 | 설명 |
 |---|---|---|---|---|
 | `bizNo` | path | string | 예 | 사업자번호 10자리 |
 
 호출당 60크레딧입니다. 웹의 "사업자번호 상세조회"와 같은 성격의 외부 기업정보 조회로 안내됩니다. 명세의 403 설명이 "전체 이용권이 아니거나 계정 일시정지"로 적혀 있어, 이 경로도 전체 이용권 계정이 대상일 수 있습니다. 확실하지 않으므로 사용 전 고객센터에 확인하세요. 응답 필드 정의는 공개 문서에 없습니다. 상태 코드: 200, 401, 402, 403, 429.
 
-![스타트디비 DB 종류 안내 (2)](../images/db14-02.png)
-
 ## 7. MCP 서버
+
+![MCP 서버 엔드포인트·지원 메서드·제공 도구 정리](../images/api/startdb_mcp.png)
 
 | 항목 | 내용 |
 |---|---|
@@ -275,6 +297,8 @@ curl -X POST "https://startdb.kr/api/v1/biz/validate" \
 홈 화면은 AI 에이전트에 MCP를 연결하면 "강남 카페 신규 업체" 같은 요청을 대화에서 바로 조회할 수 있다고 안내합니다. 클라이언트별 설정 위치와 방법은 각 도구의 문서를 따르세요. 연결 절차 전체는 [04 연동 가이드](04-연동-가이드.md)에 있습니다.
 
 ## 8. OpenAPI 명세 가져오기
+
+![OpenAPI 명세 API 엔드포인트·요금·요청 파라미터 정리](../images/api/startdb_openapi.png)
 
 `GET https://startdb.kr/api/v1/openapi.json` 은 키 없이 호출할 수 있고 OpenAPI 3.0.3 형식입니다. Postman이나 Swagger 도구에서 가져올 수 있다고 안내됩니다. 다만 명세의 응답 스키마는 대부분 `ok` 필드만 정의하고 있어, 응답 본문의 세부는 [03-1 업체 응답 필드](03-1-업체-응답-필드.md)의 공개 예시와 실제 호출 결과로 보완해야 합니다.
 
