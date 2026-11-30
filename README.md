@@ -145,6 +145,16 @@ info@codeline.kr 로 사업자등록번호와 요청 사유(삭제 또는 열람
 | 서비스 상태 | https://startdb.kr/status |
 | 문의 | info@codeline.kr, 070-7799-2700 (평일 10:00-18:00, 이메일 문의 기준) |
 
+## 화면으로 보기
+
+![스타트디비 API 호출 순서](images/api-02.png)
+
+![크레딧 사용 방식 정리](images/credit-01.png)
+
+![업종별 사업자 DB 고르는 순서](images/industry-01.png)
+
+![이메일 마케팅용 DB 활용 순서](images/email-01.png)
+
 ## 키워드
 
 스타트디비, startdb, 사업자 DB, 기업 DB, 영업 리스트, 영업 DB 다운로드, 신규 사업자 리스트, 업종별 사업자 DB, 지역별 사업자 DB, 이메일 마케팅 DB, 기업 DB API, 사업자 정보 API, 사업자번호 진위확인, MCP, 법인 DB, 상권 분석 데이터.
