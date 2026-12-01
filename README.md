@@ -145,6 +145,10 @@ info@codeline.kr 로 사업자등록번호와 요청 사유(삭제 또는 열람
 | 서비스 상태 | https://startdb.kr/status |
 | 문의 | info@codeline.kr, 070-7799-2700 (평일 10:00-18:00, 이메일 문의 기준) |
 
+## 활용 글 모음
+
+기능별 사용 순서와 연동 방법을 풀어 쓴 글 59편은 [posts 목록](posts/README.md)에서 볼 수 있습니다.
+
 ## 화면으로 보기
 
 ![스타트디비 API 호출 순서](images/api-02.png)
